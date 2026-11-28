@@ -451,6 +451,7 @@ func initVM() {
 	setVMFunction("Rename", aux_Rename)
 	setVMFunction("ReadFile", aux_ReadFile)
 	setVMFunction("WriteFile", aux_WriteFile)
+	setVMFunction("SetEnv", aux_SetEnv)
 	setVMFunction("Truncate", aux_Truncate)
 	setVMFunction("ReadDir", aux_ReadDir)
 	setVMFunction("Symlink", aux_Symlink)
