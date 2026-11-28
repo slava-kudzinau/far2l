@@ -5,6 +5,7 @@
 #include <string>
 
 #include "execute.hpp"
+#include "Escaping.h"
 
 namespace LinkHighlighter
 {
@@ -166,6 +167,8 @@ uint64_t ApplyLinkColor(uint64_t attr, bool highlighted)
 	return result;
 }
 
+// Opens an http, https or mailto URL with open.sh. The URL comes from untrusted text,
+// so it is always quoted: the shell passes it as one argument and runs none of it.
 bool Launch(const wchar_t* start, size_t length)
 {
 	if (!start || !length || !HasLinkPrefix(start, length))
@@ -173,9 +176,11 @@ bool Launch(const wchar_t* start, size_t length)
 
 	FARString url;
 	url.Copy(start, length);
+	std::string arg = url.GetMB();
+	QuoteCmdArg(arg);
 
 	farExecuteA(
-		url.GetMB().c_str(),
+		arg.c_str(),
 		EF_NOWAIT | EF_HIDEOUT | EF_NOCMDPRINT | EF_OPEN
 	);
 	return true;

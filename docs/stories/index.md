@@ -42,6 +42,12 @@ Build these stories in this order. Each one changes `MarkdownRender.cpp` and the
 
 Story [markdown-theme-colors](markdown-theme-colors/story.md) is superseded. The owner replaced it with markdown-palette and markdown-code-tint on 2026-11-06.
 
+Link navigation in F3 starts with this fix. It removes a command injection.
+
+| Story | Status | Size | Outcome | Depends on | Branch |
+|---|---|---|---|---|---|
+| [viewer-url-injection](viewer-url-injection/story.md) | in-review | S | A URL from a file or help text cannot run a shell command. | - | `fix/viewer-url-injection` |
+
 ## The move to `docs/stories/`
 
 The folders moved from `stories/` to `docs/stories/`. The `check.sh` files and the paths in the story text are fixed.
@@ -63,3 +69,6 @@ Items from the close-outs that no later story closed. Items 1, 4, 6, 7, 8, 10 an
 11. The smoke harness leaves a stale unix socket in `testing/tests/` (ascii close-out).
 12. The test numbers `0007`, `0008` and `0009` each exist twice in `testing/tests/`. A prefix like `0007` selects both folders.
 13. The ignored file `far2l/bootstrap/mermaid.min.js` (5.5 MB) is still on disk and unused. It can be deleted (see [how-we-build.md](../how-we-build.md)). A copy in the build folder's Resources is a leftover of an old build.
+14. The tracked file `testing/far2l-smoke` is a stale build output with personal paths. A new checkout can keep it, and then a smoke test that needs a new harness function fails. Recommended: `git rm --cached` (story viewer-url-injection, owner decision).
+15. The smoke tests `000f-view-md-wrap` and `000f-fenceprobe` fail on the base code of `next/2.9.1-ovr.3`. The cause is not known. Both folders have the prefix `000f` (story viewer-url-injection).
+16. The help URL link has no automatic test (story viewer-url-injection).

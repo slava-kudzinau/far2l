@@ -55,6 +55,7 @@ THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include "filestr.hpp"
 #include "stddlg.hpp"
 #include "farversion.h"
+#include "LinkHighlighter.hpp"
 #include <algorithm>
 #include <map>
 #include <utility>
@@ -1375,7 +1376,7 @@ int Help::JumpTopic(const wchar_t *JumpTopic)
 		strNewTopic = StackData.strSelTopic;
 		if (strNewTopic.Begins("http:") || strNewTopic.Begins("https:")
 				|| strNewTopic.Begins("mailto:")) {		// наверное подразумевается URL
-			farExecuteA(strNewTopic.GetMB().c_str(), EF_NOWAIT | EF_HIDEOUT | EF_NOCMDPRINT | EF_OPEN);
+			LinkHighlighter::Launch(strNewTopic.CPtr(), strNewTopic.GetLength());
 			return FALSE;
 		}
 	}

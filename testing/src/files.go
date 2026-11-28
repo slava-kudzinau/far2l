@@ -72,6 +72,14 @@ func aux_WriteFile(name string, data []byte, perm os.FileMode) bool {
 	return assertNoError(os.WriteFile(name, data, perm))
 }
 
+// aux_SetEnv sets an environment variable of the harness process and returns its old
+// value, or "" when it was not set. far2l gets the new value at the next StartApp.
+func aux_SetEnv(name string, value string) string {
+	old := os.Getenv(name)
+	assertNoError(os.Setenv(name, value))
+	return old
+}
+
 func aux_Truncate(name string, size int64) bool {
 	performAutoSync()
 	return assertNoError(os.Truncate(name, size))

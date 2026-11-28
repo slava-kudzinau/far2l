@@ -295,6 +295,7 @@ Return count of existing files from specified pathes list
 `Rename(oldpath, newpath string) bool`  
 `ReadFile(name string) []byte`  
 `WriteFile(name string, data []byte, perm os.FileMode) bool`  
+`SetEnv(name string, value string) string` - sets an environment variable of the harness, returns the old value or empty string; far2l gets it at the next StartApp  
 `Truncate(name string, size int64) bool`  
 `ReadDir(name string) []os.DirEntry`  
 `Symlink(oldname, newname string) bool`  
